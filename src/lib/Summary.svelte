@@ -1,4 +1,6 @@
 <script lang="ts">
+	import TestGraph from './uian/TestGraph.svelte';
+
 	let {
 		temp = 28,
 		sal = 34.5,
@@ -51,7 +53,7 @@
 				unionized ammonia. You must use pH and temperature to calculate the toxic NH₃ fraction.
 				Reporting TAN alone without calculating NH₃ can be misleading.
 			</p> -->
-<!-- 
+			<!-- 
 			<div class="flex w-full text-center">
 				<img src="/nh3_to_nh4+.png" class="mx-auto w-60 max-w-full" alt="" />
 			</div>
@@ -69,6 +71,10 @@
 					Your browser does not support the video tag.
 				</video>
 			</div> -->
+
+			<section class="m-8 flex flex-col items-center">
+				<TestGraph />
+			</section>
 
 			<h1>{temp.toFixed(1)}º C</h1>
 			<h1>{sal.toFixed(1)}‰</h1>
