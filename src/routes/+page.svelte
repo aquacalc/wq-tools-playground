@@ -148,7 +148,8 @@
 	}
 
 	input[type='range'] {
-		accent-color: #ffed29;
+		/* accent-color: #ffed29; */
+		accent-color: #15b039;
 		opacity: 0.85;
 	}
 
