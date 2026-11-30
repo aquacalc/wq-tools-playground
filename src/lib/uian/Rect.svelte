@@ -167,6 +167,16 @@
 		/>
 	{/if}
 
+	{#if lineXcrit <= lineX}
+		<g transform="translate(-65, {height / 6})">
+			<image href="thumbs-up.png" height="50" width="50" in:fade={{ duration: 350 }} />
+		</g>
+	{:else}
+		<g transform="translate(-65, {height / 6})">
+			<image href="thumbs-down.png" height="50" width="50" in:fade={{ duration: 350 }} />
+		</g>
+	{/if}
+
 	<!-- If estimate UIA-N is NOT off the rectangle, then show it -->
 	{#if lineVisibleCrit}
 		<text
