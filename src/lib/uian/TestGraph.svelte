@@ -24,7 +24,7 @@
 			(_, i): number => start + i * step
 		);
 
-	const tempRangeC = range(4, 40, 0.5);
+	// const tempRangeC = range(4, 40, 0.5);
 	const phRange = range(6, 9, 0.1);
 
 	// Reactive tweened dataset for smooth curve transitions when store values change
@@ -36,6 +36,12 @@
 			})),
 		{ duration: 400, easing: cubicOut }
 	);
+
+	const maxY = $derived(Math.max(...tweenedData.current.map((obj) => obj.y)));
+
+	// console.log(maxY);
+
+	// console.log(tweenedData.current);
 
 	type LinearScale = ((value: number) => number) & {
 		domain(): number[];
@@ -62,8 +68,8 @@
 	};
 
 	// ** -- Set Chart Dimensions -- ** //
-	let svgWidth = $state(650);
-	let svgHeight = $state(450);
+	let svgWidth = $state(300);
+	let svgHeight = $state(250);
 
 	let margin = { top: 20, right: 20, bottom: 30, left: 40 };
 
@@ -83,9 +89,10 @@
 
 	// ** SET DRAG LIMITS TO CHART VALUES ** //
 	let minChartX = 6;
-	let maxChartX = 8.5;
+	let maxChartX = $derived(Math.max(...phRange));
 	let minChartY = 0.0;
-	let maxChartY = 30.0;
+	let maxChartY = $derived(Math.ceil(maxY / 10) * 10);
+	// let maxChartY = $derived(Math.max(...tweenedData.current.map(({ y }) => y)));
 
 	// Tweened domains for smooth axis scaling transitions
 	const xDomainTween = Tween.of(() => [minChartX, maxChartX], { duration: 400, easing: cubicOut });
@@ -135,7 +142,7 @@
 					margin={dimensions.margin}
 					scale={yScale}
 					position="left"
-					title={{ text: 'pH (NBS Scale)', x: -140, y: height / 20 - 50, rotate: -90 }}
+					title={{ text: 'Pecentage UIA-N', x: -140, y: height / 20 - 50, rotate: -90 }}
 				/>
 			</g>
 		</svg>
