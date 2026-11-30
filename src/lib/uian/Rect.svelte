@@ -169,6 +169,7 @@
 
 	{#if lineXcrit <= lineX}
 		<g transform="translate(-65, {height / 6})">
+			<circle cx="25" cy="23" r="22" fill="white" in:fade={{ duration: 350 }} />
 			<image href="thumbs-up.png" height="50" width="50" in:fade={{ duration: 350 }} />
 		</g>
 	{:else}
