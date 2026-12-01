@@ -46,9 +46,16 @@
 	const minX = $derived(Math.min(...tweenedData.current.map((obj) => obj.x)));
 	const maxY = $derived(Math.max(...tweenedData.current.map((obj) => obj.y)));
 
-    let postoAtCritPh = $derived(percentNh3ForTemp(tempStore.value + 273.15, salStore.value, critPh));
+	// let postoAtCritPh = $derived(percentNh3ForTemp(tempStore.value + 273.15, salStore.value, critPh));
 
 	// $inspect(tweenedData.current);
+
+	// Tweened critical pH and its corresponding percentage value
+	const critPhTween = Tween.of(() => critPh, { duration: 400, easing: cubicOut });
+	const postoAtCritPhTween = Tween.of(
+		() => percentNh3ForTemp(tempStore.value + 273.15, salStore.value, critPh),
+		{ duration: 400, easing: cubicOut }
+	);
 
 	type LinearScale = ((value: number) => number) & {
 		domain(): number[];
@@ -98,7 +105,7 @@
 	let minChartX = minX;
 	let maxChartX = $derived(Math.max(...phRange));
 	let minChartY = 0.0;
-	let maxChartY = $derived(Math.ceil(maxY / 5) * 5);
+	let maxChartY = $derived(Math.ceil(maxY / 2) * 2);
 	// let maxChartY = $derived(Math.max(...tweenedData.current.map(({ y }) => y)));
 
 	// Tweened domains for smooth axis scaling transitions
@@ -132,18 +139,18 @@
 		<svg id="wq-svg" width={svgWidth} height={svgHeight}>
 			<g transform={`translate(${50}, ${dimensions.margin.top})`}>
 				<g transform={`translate(${margin.left}, ${margin.top})`}>
-					<path d={linePath} fill="none" stroke="red" stroke-width="2" />
-				</g>
-
-				<g transform={`translate(${margin.left}, ${margin.top})`}>
 					<line
-						x1={xScale(critPh)}
-						x2={xScale(critPh)}
+						x1={xScale(critPhTween.current)}
+						x2={xScale(critPhTween.current)}
 						y1={yScale(0)}
-						y2={yScale(postoAtCritPh)}
+						y2={yScale(postoAtCritPhTween.current)}
 						stroke="white"
 						stroke-width={1}
 					/>
+				</g>
+
+				<g transform={`translate(${margin.left}, ${margin.top})`}>
+					<path d={linePath} fill="none" stroke="red" stroke-width="2" />
 				</g>
 
 				<Axis
