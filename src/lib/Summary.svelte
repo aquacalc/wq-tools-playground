@@ -33,7 +33,7 @@
 				<tbody>
 					<tr>
 						<td>pH {ph.toFixed(2)} (NBS )</td>
-						<td class="text-red-500">{critPh.toFixed(2)}</td>
+						<td class="text-[#ffed29]">{critPh.toFixed(2)}</td>
 					</tr>
 					<tr>
 						<td>TA-N {tan.toFixed(2)} mg/L</td>
