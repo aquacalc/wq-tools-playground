@@ -79,7 +79,7 @@
 <section class="flex flex-col items-center">
 	<Rect x_pos={uianThreshhold} critUianPos={posto.uian} />
 
-	<label class="range-input-label mt-4 w-[500px]" for="uian" style="text-align: left">
+	<label class="range-input-label mt-4 w-[520px]" for="uian" style="text-align: left">
 		<input
 			id="uian"
 			type="range"
