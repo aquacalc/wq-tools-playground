@@ -205,8 +205,6 @@
 	{:else}
 		<text
 			in:fade={{ duration: 350 }}
-			// class="wq-props"
-			// x={xScale(115)}
 			x={xScale(57.5)}
 			y={height / 2}
 			font-size={20}
