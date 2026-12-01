@@ -18,6 +18,12 @@
 		phNbsToPhFree
 	} from '#lib/wq-brains/CarbCalcFunctions.js';
 
+	let {
+		critPh = 7
+	}: {
+		critPh: number;
+	} = $props();
+
 	const range = (start: number, stop: number, step: number): number[] =>
 		Array.from(
 			{ length: Math.floor((stop - start) / step) + 1 },
@@ -25,7 +31,7 @@
 		);
 
 	// const tempRangeC = range(4, 40, 0.5);
-	const phRange = range(6, 9, 0.1);
+	const phRange = range(6.5, 8, 0.1);
 
 	// Reactive tweened dataset for smooth curve transitions when store values change
 	const tweenedData = Tween.of(
@@ -37,11 +43,12 @@
 		{ duration: 400, easing: cubicOut }
 	);
 
+	const minX = $derived(Math.min(...tweenedData.current.map((obj) => obj.x)));
 	const maxY = $derived(Math.max(...tweenedData.current.map((obj) => obj.y)));
 
-	// console.log(maxY);
+    let postoAtCritPh = $derived(percentNh3ForTemp(tempStore.value + 273.15, salStore.value, critPh));
 
-	// console.log(tweenedData.current);
+	// $inspect(tweenedData.current);
 
 	type LinearScale = ((value: number) => number) & {
 		domain(): number[];
@@ -88,10 +95,10 @@
 	);
 
 	// ** SET DRAG LIMITS TO CHART VALUES ** //
-	let minChartX = 6;
+	let minChartX = minX;
 	let maxChartX = $derived(Math.max(...phRange));
 	let minChartY = 0.0;
-	let maxChartY = $derived(Math.ceil(maxY / 10) * 10);
+	let maxChartY = $derived(Math.ceil(maxY / 15) * 15);
 	// let maxChartY = $derived(Math.max(...tweenedData.current.map(({ y }) => y)));
 
 	// Tweened domains for smooth axis scaling transitions
@@ -124,8 +131,19 @@
 	{#if svgWidth}
 		<svg id="wq-svg" width={svgWidth} height={svgHeight}>
 			<g transform={`translate(${50}, ${dimensions.margin.top})`}>
-				<g transform={`translate(${margin.left}, 0)`}>
+				<g transform={`translate(${margin.left}, ${margin.top})`}>
 					<path d={linePath} fill="none" stroke="red" stroke-width="2" />
+				</g>
+
+				<g transform={`translate(${margin.left}, ${margin.top})`}>
+					<line
+						x1={xScale(critPh)}
+						x2={xScale(critPh)}
+						y1={yScale(0)}
+						y2={yScale(postoAtCritPh)}
+						stroke="white"
+						stroke-width={1}
+					/>
 				</g>
 
 				<Axis
@@ -134,7 +152,7 @@
 					margin={dimensions.margin}
 					scale={xScale}
 					position="bottom"
-					title={{ text: 'pH (NBS Scale)', x: width / 2, y: 33, rotate: 0 }}
+					title={{ text: 'pH (NBS Scale)', x: width / 2.5, y: 36, rotate: 0 }}
 				/>
 				<Axis
 					width={dimensions.width}
@@ -142,7 +160,7 @@
 					margin={dimensions.margin}
 					scale={yScale}
 					position="left"
-					title={{ text: 'Pecentage UIA-N', x: -140, y: height / 20 - 50, rotate: -90 }}
+					title={{ text: 'Pecentage UIA-N', x: -75, y: height / 20 - 50, rotate: -90 }}
 				/>
 			</g>
 		</svg>
