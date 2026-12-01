@@ -98,7 +98,7 @@
 	let minChartX = minX;
 	let maxChartX = $derived(Math.max(...phRange));
 	let minChartY = 0.0;
-	let maxChartY = $derived(Math.ceil(maxY / 15) * 15);
+	let maxChartY = $derived(Math.ceil(maxY / 5) * 5);
 	// let maxChartY = $derived(Math.max(...tweenedData.current.map(({ y }) => y)));
 
 	// Tweened domains for smooth axis scaling transitions
