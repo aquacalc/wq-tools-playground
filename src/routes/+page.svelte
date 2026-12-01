@@ -66,6 +66,10 @@
 	});
 
 	let uianThreshhold = $state(12.5);
+
+	let max = 50;
+	// Calculate percentage for the track fill
+	let percentage = $derived((uianThreshhold / max) * 100);
 </script>
 
 <div class="text-white-700 mt-6 mb-8 flex flex-col items-center text-2xl">
@@ -79,7 +83,8 @@
 		<input
 			id="uian"
 			type="range"
-			class="w-full cursor-pointer"
+			class="h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200"
+			style="background: linear-gradient(to right, #22c55e {percentage}%, #e5e7eb {percentage}%);"
 			bind:value={uianThreshhold}
 			min="0"
 			max="50"
@@ -147,10 +152,30 @@
 		gap: 2rem;
 	}
 
-	input[type='range'] {
-		/* accent-color: #ffed29; */
+	/* accent-color: #ffed29; */
+	/* input[type='range'] {
 		accent-color: #15b039;
 		opacity: 0.85;
+	} */
+
+	/* Webkit browsers (Chrome, Safari, Edge) */
+	input[type='range']::-webkit-slider-thumb {
+		appearance: none;
+		width: 18px;
+		height: 18px;
+		border-radius: 50%;
+		background: #ffed29; /* Yellow thumb */
+		cursor: pointer;
+	}
+
+	/* Firefox */
+	input[type='range']::-moz-range-thumb {
+		width: 18px;
+		height: 18px;
+		border: none;
+		border-radius: 50%;
+		background: #ffed29; /* Yellow thumb */
+		cursor: pointer;
 	}
 
 	/* Breakpoint: below 40rem the outer grid collapses to a single column 
