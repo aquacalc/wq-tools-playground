@@ -181,14 +181,27 @@
 					<!-- Area Path underneath the line -->
 					<!-- <path d={areaPath} fill="rgba(255, 0, 0, 0.1)" /> -->
 
-					<line
-						x1={xScale(critPhTween.current)}
-						x2={xScale(critPhTween.current)}
-						y1={yScale(0)}
-						y2={yScale(postoAtCritPhTween.current)}
-						stroke="#ffed29"
-						stroke-width={2.5}
-					/>
+					{#if critPhTween.current >= minChartX && critPhTween.current <= maxChartX}
+						<line
+							x1={xScale(critPhTween.current)}
+							x2={xScale(critPhTween.current)}
+							y1={yScale(-0.1)}
+							y2={yScale(postoAtCritPhTween.current)}
+							stroke="#ffed29"
+							stroke-width={2.5}
+						/>
+					{/if}
+
+					<text
+						x={xScale(critPhTween.current - 0.1)}
+						y={yScale(postoAtCritPhTween.current) - 4}
+						text-anchor="middle"
+						dy="-5"
+						fill="#ffed29"
+						font-size="14"
+					>
+						{critPhTween.current.toFixed(2)}
+					</text>
 				</g>
 
 				<!-- <g transform={`translate(${margin.left}, ${margin.top})`}>
