@@ -73,9 +73,17 @@
 		curve(curve: unknown): LineGenerator;
 	};
 
+	type AreaGenerator = ((data: readonly ChartPoint[]) => string | null) & {
+		x(callback: (point: ChartPoint) => number): AreaGenerator;
+		y0(callback: (point: ChartPoint) => number | number): AreaGenerator;
+		y1(callback: (point: ChartPoint) => number): AreaGenerator;
+		curve(curve: unknown): AreaGenerator;
+	};
+
 	const typedD3 = d3 as unknown as {
 		scaleLinear: () => LinearScale;
 		line: () => LineGenerator;
+		area: () => AreaGenerator;
 		curveCatmullRom: { alpha(alpha: number): unknown };
 		axisBottom: (scale: LinearScale) => unknown;
 		axisLeft: (scale: LinearScale) => unknown;
@@ -132,25 +140,79 @@
 	);
 
 	let linePath = $derived(lineGenerator(tweenedData.current));
+
+	// Area generator configured to fill from the line down to y = 0
+	let areaGenerator = $derived(
+		typedD3
+			.area()
+			.x((d: ChartPoint) => xScale(d.x))
+			.y0(() => yScale(0)) // Baseline at bottom of chart
+			.y1((d: ChartPoint) => yScale(d.y)) // Top edge follows line
+			.curve(typedD3.curveCatmullRom.alpha(0.85))
+	);
+
+	let areaPath = $derived(areaGenerator(tweenedData.current));
+
+	// Reactive X coordinate for the critical pH threshold line
+	let critPhX = $derived(xScale(critPhTween.current));
 </script>
 
 <div class="scatter-plot-div" bind:clientWidth={svgWidth}>
 	{#if svgWidth}
 		<svg id="wq-svg" width={svgWidth} height={svgHeight}>
+			<defs>
+				<!-- Clip path for the left side (green fill) -->
+				<clipPath id="left-clip">
+					<rect x="0" y="0" width={critPhX} height={boundedHeight} />
+				</clipPath>
+				<!-- Clip path for the right side (red fill) -->
+				<clipPath id="right-clip">
+					<rect x={critPhX} y="0" width={boundedWidth - critPhX} height={boundedHeight} />
+				</clipPath>
+			</defs>
+
 			<g transform={`translate(${50}, ${dimensions.margin.top})`}>
 				<g transform={`translate(${margin.left}, ${margin.top})`}>
+					<!-- Green Area (Left of Critical pH) -->
+					<path d={areaPath} fill="rgba(0, 128, 0, 0.5)" clip-path="url(#left-clip)" />
+
+					<!-- Red Area (Right of Critical pH) -->
+					<path d={areaPath} fill="rgba(255, 0, 0, 0.5)" clip-path="url(#right-clip)" />
+					<!-- Area Path underneath the line -->
+					<!-- <path d={areaPath} fill="rgba(255, 0, 0, 0.1)" /> -->
+
 					<line
 						x1={xScale(critPhTween.current)}
 						x2={xScale(critPhTween.current)}
 						y1={yScale(0)}
 						y2={yScale(postoAtCritPhTween.current)}
-						stroke="white"
-						stroke-width={1}
+						stroke="#ffed29"
+						stroke-width={2.5}
 					/>
 				</g>
 
-				<g transform={`translate(${margin.left}, ${margin.top})`}>
+				<!-- <g transform={`translate(${margin.left}, ${margin.top})`}>
 					<path d={linePath} fill="none" stroke="red" stroke-width="2" />
+				</g> -->
+
+				<g transform={`translate(${margin.left}, ${margin.top})`}>
+					<!-- Green Line Stroke (Left of Critical pH) -->
+					<path
+						d={linePath}
+						fill="none"
+						stroke="green"
+						stroke-width="2"
+						clip-path="url(#left-clip)"
+					/>
+
+					<!-- Red Line Stroke (Right of Critical pH) -->
+					<path
+						d={linePath}
+						fill="none"
+						stroke="red"
+						stroke-width="2"
+						clip-path="url(#right-clip)"
+					/>
 				</g>
 
 				<Axis
