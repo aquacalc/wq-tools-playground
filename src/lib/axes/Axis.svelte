@@ -149,6 +149,7 @@
 
 	.title {
 		font-size: 0.85rem;
-		fill: #414141;
+		/* fill: #414141; */
+		fill: rgb(178, 178, 176)
 	}
 </style>
