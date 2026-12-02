@@ -18,9 +18,7 @@
 	} = $props();
 </script>
 
-<div class="mx-80 my-6 w-[500] rounded border border-yellow-400 p-2 pb-0">
-	<!-- <h1>Summary</h1> -->
-
+<div class="my-6 block w-[500] w-full max-w-[40rem] rounded border border-yellow-400 p-2 pb-0">
 	<div class="grid-container">
 		<div class="grid-item">
 			<table class="custom-table">
