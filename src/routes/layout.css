@@ -2,6 +2,8 @@
 @plugin '@tailwindcss/typography';
 
 body {
-	background-color: #111827;
+	/* background-color: #111827; */
+	/* background: linear-gradient(135deg, #0f172a, #1e1b4b); */
+	background: linear-gradient(135deg, #111827, #12274e);
 	color: #f9fafb;
 }
