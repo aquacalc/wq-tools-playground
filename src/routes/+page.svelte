@@ -187,6 +187,7 @@
 		tan={tanStore.value}
 		critPh={critPh.critPhNbs}
 		uian={posto?.uian}
+		{uianThreshhold}
 	/>
 </section>
 
