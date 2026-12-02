@@ -75,7 +75,7 @@
 
 	type AreaGenerator = ((data: readonly ChartPoint[]) => string | null) & {
 		x(callback: (point: ChartPoint) => number): AreaGenerator;
-		y0(callback: (point: ChartPoint) => number | number): AreaGenerator;
+		y0(callback: (point: ChartPoint) => number): AreaGenerator;
 		y1(callback: (point: ChartPoint) => number): AreaGenerator;
 		curve(curve: unknown): AreaGenerator;
 	};
