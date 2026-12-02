@@ -56,7 +56,7 @@
 		// ∆ critPhFree to critPhNbs
 		let critPhNbs = phFreeToPhNbs(critPhFree, salStore.value, tempStore.value + 273.15, 0);
 
-		console.log(`critPhNbs: ${critPhNbs.toFixed(2)} (${phStore.value})`);
+		// console.log(`critPhNbs: ${critPhNbs.toFixed(2)} (${phStore.value})`);
 
 		return {
 			critPhNbs,
@@ -70,6 +70,16 @@
 	let max = 50;
 	// Calculate percentage for the track fill
 	let percentage = $derived((uianThreshhold / max) * 100);
+
+	//  ************** //
+
+	const MIN = 0;
+	const MAX = 50;
+	const THUMB = 18; // px, must match the thumb width in the CSS below
+	const markers = [12.5, 30];
+
+	/** @param {number} v */
+	const frac = (v) => (v - MIN) / (MAX - MIN);
 </script>
 
 <div class="text-white-700 mt-6 mb-8 flex flex-col items-center text-2xl">
@@ -80,7 +90,7 @@
 	<Rect x_pos={uianThreshhold} critUianPos={posto.uian} />
 
 	<label class="range-input-label mt-4 w-[520px]" for="uian" style="text-align: left">
-		<input
+		<!-- <input
 			id="uian"
 			type="range"
 			class="h-2 w-full cursor-pointer appearance-none rounded-lg bg-gray-200"
@@ -95,7 +105,28 @@
 		<datalist id="uian-markers">
 			<option value={12.5} label="12.5"></option>
 			<option value={30} label="30"></option>
-		</datalist>
+		</datalist> -->
+
+		<div class="slider mt-0 mb-2 w-[520px]" style="--thumb: {THUMB}px">
+			<input
+				id="uian"
+				type="range"
+				bind:value={uianThreshhold}
+				min={MIN}
+				max={MAX}
+				step="0.1"
+				style="--p: {frac(uianThreshhold)}"
+			/>
+
+			<div class="ticks" aria-hidden="true">
+				{#each markers as m (m)}
+					<span class="tick" style="--p: {frac(m)}">
+						<span class="mark"></span>
+						<span class="label">{m}</span>
+					</span>
+				{/each}
+			</div>
+	 	</div> 
 	</label>
 
 	<div class="mt-10 grid">
@@ -152,6 +183,67 @@
 		gap: 2rem;
 	}
 
+	.slider {
+		position: relative;
+		/* width: 100%; */
+	}
+
+	input[type='range'] {
+		appearance: none;
+		width: 100%;
+		height: 0.5rem;
+		border-radius: 0.5rem;
+		cursor: pointer;
+		/* the fill ends under the thumb's centre, not at a plain percentage */
+		background: linear-gradient(
+			to right,
+			#22c55e calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p)),
+			#e5e7eb 0
+		);
+	}
+
+	input[type='range']::-webkit-slider-thumb {
+		appearance: none;
+		width: var(--thumb);
+		height: var(--thumb);
+		border-radius: 50%;
+		background: #ffed29;
+		cursor: pointer;
+	}
+	input[type='range']::-moz-range-thumb {
+		width: var(--thumb);
+		height: var(--thumb);
+		border: none;
+		border-radius: 50%;
+		background: #ffed29;
+		cursor: pointer;
+	}
+
+	.ticks {
+		position: absolute;
+		inset-inline: 0;
+		top: 100%;
+		margin-top: 0.5rem;
+		pointer-events: none;
+	}
+	.tick {
+		position: absolute;
+		left: calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p));
+		transform: translateX(-50%);
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+	.mark {
+		width: 2px;
+		height: 6px;
+		background: #6b7280;
+	}
+	.label {
+		font-size: 0.75rem;
+		color: #6b7280;
+	}
+
 	/* accent-color: #ffed29; */
 	/* input[type='range'] {
 		accent-color: #15b039;
@@ -159,24 +251,24 @@
 	} */
 
 	/* Webkit browsers (Chrome, Safari, Edge) */
-	input[type='range']::-webkit-slider-thumb {
+	/* input[type='range']::-webkit-slider-thumb {
 		appearance: none;
 		width: 18px;
 		height: 18px;
 		border-radius: 50%;
-		background: #ffed29; /* Yellow thumb */
+		background: #ffed29;
 		cursor: pointer;
-	}
+	} */
 
 	/* Firefox */
-	input[type='range']::-moz-range-thumb {
+	/* input[type='range']::-moz-range-thumb {
 		width: 18px;
 		height: 18px;
 		border: none;
 		border-radius: 50%;
-		background: #ffed29; /* Yellow thumb */
+		background: #ffed29;
 		cursor: pointer;
-	}
+	} */
 
 	/* Breakpoint: below 40rem the outer grid collapses to a single column 
     of four cells. The 1:2 split inside each cell stays. If that is too tight 
