@@ -198,7 +198,8 @@
 		background: linear-gradient(
 			to right,
 			#22c55e calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p)),
-			#e5e7eb 0
+			#eb6c6c 0
+			/* #e5e7eb 0 */
 		);
 	}
 
