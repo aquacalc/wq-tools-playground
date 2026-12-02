@@ -204,6 +204,17 @@
 		/>
 	{:else}
 		<text
+			// in:fade={{ duration: 350 }}
+			x={xScale(50)}
+			y={-5}
+			// font-size={20}
+			fill="red"
+			text-anchor="middle"
+		>
+			estimated: {critUianPos.toFixed(1)} µg/L
+		</text>
+
+		<!-- <text
 			in:fade={{ duration: 350 }}
 			x={xScale(57.5)}
 			y={height / 2}
@@ -212,7 +223,7 @@
 			text-anchor="middle"
 		>
 			<tspan fill="white">est</tspan>: {critUianPos.toFixed(1)} µg/L
-		</text>
+		</text> -->
 	{/if}
 
 	<!-- Axis along the bottom edge of the rectangle -->
