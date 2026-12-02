@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { fade } from 'svelte/transition';
+
 	import { tanStore } from '#lib/stores/TanStore.svelte.js';
 	import { tempStore } from '#lib/stores/TempStore.svelte.js';
 	import { phStore } from '#lib/stores/PhStore.svelte.js';
@@ -78,12 +80,25 @@
 	const THUMB = 18; // px, must match the thumb width in the CSS below
 	const markers = [12.5, 30];
 
-	/** @param {number} v */
-	const frac = (v) => (v - MIN) / (MAX - MIN);
+	const frac = (v: number) => (v - MIN) / (MAX - MIN);
 </script>
 
-<div class="text-white-700 mt-6 mb-8 flex flex-col items-center text-2xl">
-	<h1>Un-ionized Ammonia (µg/L)</h1>
+<div class="text-white-700 mt-6 mb-8 flex justify-center gap-3 text-2xl">
+	{#if posto.uian >= uianThreshhold}
+		<h1 class="text-red-500">Un-ionized Ammonia: {posto.uian.toFixed(2)} µg/L</h1>
+		<img
+			src="thumbs-down.png"
+			alt="Thumbs down"
+			height="42"
+			width="42"
+			in:fade={{ duration: 350 }}
+		/>
+	{:else}
+		<h1 class="text-green-500">Un-ionized Ammonia: {posto.uian.toFixed(2)} µg/L</h1>
+		<div class="rounded-full bg-white p-0">
+			<img src="thumbs-up.png" alt="Thumbs up" height="42" width="42" in:fade={{ duration: 350 }} />
+		</div>
+	{/if}
 </div>
 
 <section class="flex flex-col items-center">
@@ -126,7 +141,7 @@
 					</span>
 				{/each}
 			</div>
-	 	</div> 
+		</div>
 	</label>
 
 	<div class="mt-10 grid">
@@ -198,8 +213,7 @@
 		background: linear-gradient(
 			to right,
 			#22c55e calc(var(--thumb) / 2 + (100% - var(--thumb)) * var(--p)),
-			#eb6c6c 0
-			/* #e5e7eb 0 */
+			#eb6c6c 0 /* #e5e7eb 0 */
 		);
 	}
 
