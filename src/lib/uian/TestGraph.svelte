@@ -199,6 +199,17 @@
 						>
 							{critPhTween.current.toFixed(2)}
 						</text>
+					{:else}
+						<text
+							x={xScale(maxChartX - 0.1)}
+							y={yScale(maxChartY) - 4}
+							text-anchor="middle"
+							dy="-5"
+							fill="#ffed29"
+							font-size="14"
+						>
+							{critPhTween.current.toFixed(2)} →
+						</text>
 					{/if}
 				</g>
 
