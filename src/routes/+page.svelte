@@ -69,9 +69,9 @@
 
 	let uianThreshhold = $state(12.5);
 
-	let max = 50;
+	// let max = 50;
 	// Calculate percentage for the track fill
-	let percentage = $derived((uianThreshhold / max) * 100);
+	// let percentage = $derived((uianThreshhold / max) * 100);
 
 	//  ************** //
 

@@ -167,17 +167,6 @@
 		/>
 	{/if}
 
-	<!-- {#if lineXcrit <= lineX}
-		<g transform="translate(-65, {height / 6})">
-			<circle cx="25" cy="23" r="22" fill="white" in:fade={{ duration: 350 }} />
-			<image href="thumbs-up.png" height="50" width="50" in:fade={{ duration: 350 }} />
-		</g>
-	{:else}
-		<g transform="translate(-65, {height / 6})">
-			<image href="thumbs-down.png" height="50" width="50" in:fade={{ duration: 350 }} />
-		</g>
-	{/if} -->
-
 	<!-- If estimate UIA-N is NOT off the rectangle, then show it -->
 	{#if lineVisibleCrit}
 		<text
@@ -214,16 +203,6 @@
 			estimated: {critUianPos.toFixed(1)} µg/L →
 		</text>
 
-		<!-- <text
-			in:fade={{ duration: 350 }}
-			x={xScale(57.5)}
-			y={height / 2}
-			font-size={20}
-			fill="red"
-			text-anchor="middle"
-		>
-			<tspan fill="white">est</tspan>: {critUianPos.toFixed(1)} µg/L
-		</text> -->
 	{/if}
 
 	<!-- Axis along the bottom edge of the rectangle -->
