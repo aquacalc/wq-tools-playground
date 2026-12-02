@@ -42,7 +42,7 @@
 		border: 1px solid #ccc;
 		border-radius: 0.5rem;
 		align-items: center;
-		background-color: #2f3c79;
+		/* background-color: #2f3c79; */
 	}
 
 	.cell-top {
