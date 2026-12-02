@@ -178,8 +178,6 @@
 
 					<!-- Red Area (Right of Critical pH) -->
 					<path d={areaPath} fill="rgba(255, 0, 0, 0.5)" clip-path="url(#right-clip)" />
-					<!-- Area Path underneath the line -->
-					<!-- <path d={areaPath} fill="rgba(255, 0, 0, 0.1)" /> -->
 
 					{#if critPhTween.current >= minChartX && critPhTween.current <= maxChartX}
 						<line
@@ -190,18 +188,18 @@
 							stroke="#ffed29"
 							stroke-width={2.5}
 						/>
-					{/if}
 
-					<text
-						x={xScale(critPhTween.current - 0.1)}
-						y={yScale(postoAtCritPhTween.current) - 4}
-						text-anchor="middle"
-						dy="-5"
-						fill="#ffed29"
-						font-size="14"
-					>
-						{critPhTween.current.toFixed(2)}
-					</text>
+						<text
+							x={xScale(critPhTween.current - 0.1)}
+							y={yScale(postoAtCritPhTween.current) - 4}
+							text-anchor="middle"
+							dy="-5"
+							fill="#ffed29"
+							font-size="14"
+						>
+							{critPhTween.current.toFixed(2)}
+						</text>
+					{/if}
 				</g>
 
 				<!-- <g transform={`translate(${margin.left}, ${margin.top})`}>
