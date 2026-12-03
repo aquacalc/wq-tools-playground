@@ -251,7 +251,7 @@
 					margin={dimensions.margin}
 					scale={yScale}
 					position="left"
-					title={{ text: 'Pecentage UIA-N', x: -75, y: height / 20 - 50, rotate: -90 }}
+					title={{ text: 'Percentage UIA-N', x: -75, y: height / 20 - 50, rotate: -90 }}
 				/>
 			</g>
 		</svg>
