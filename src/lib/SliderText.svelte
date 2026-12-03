@@ -1,6 +1,7 @@
 <script lang="ts">
 	import TextInput from './TextInput.svelte';
-	import Slider from './Slider.svelte';
+	import Slider from './RangeInput.svelte';
+	// import Slider from './Slider.svelte';
 
 	let {
 		label = 'Label',

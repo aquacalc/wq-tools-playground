@@ -1,4 +1,4 @@
-<!-- <script lang="ts">
+<script lang="ts">
 	import { Tween } from 'svelte/motion';
 	import { cubicOut } from 'svelte/easing';
 
@@ -44,10 +44,9 @@
 			<option value={+opt} label={opt}></option>
 		{/each}
 	</datalist>
-</label> -->
+</label>
 
-
-<script lang="ts">
+<!-- <script lang="ts">
 	import { Tween } from 'svelte/motion';
 	import { cubicOut } from 'svelte/easing';
 
@@ -74,12 +73,12 @@
 	});
 </script>
 
-<label class="range-input-label block w-full max-w-[40rem] mx-auto text-left" for={`${id}-slider`}>
-	<div class="flex flex-col w-full px-4 sm:px-6">
+<label class="range-input-label mx-auto block w-full max-w-[40rem] text-left" for={`${id}-slider`}>
+	<div class="flex w-full flex-col px-4 sm:px-6">
 		<input
 			id={`${id}-slider`}
 			type="range"
-			class="w-full cursor-pointer my-2"
+			class="my-2 w-full cursor-pointer"
 			value={tweenedValue.current}
 			oninput={(e) => store.set(+e.currentTarget.value)}
 			min={min_scale}
@@ -88,10 +87,10 @@
 			list={`${id}-markers`}
 		/>
 
-		<datalist id={`${id}-markers`} class="w-full flex justify-between text-xs text-gray-500">
+		<datalist id={`${id}-markers`} class="flex w-full justify-between text-xs text-gray-500">
 			{#each options as opt (opt)}
 				<option value={+opt} label={opt}></option>
 			{/each}
 		</datalist>
 	</div>
-</label>
+</label> -->
