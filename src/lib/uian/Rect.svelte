@@ -174,6 +174,7 @@
 			x={lineXcrit}
 			y={-8}
 			font-size={16}
+			// fill={x_pos >= 1 * critUianPos ? '#00c951' : 'red'}
 			fill={lineXcrit < lineX ? '#00c951' : 'red'}
 			text-anchor="middle"
 		>
