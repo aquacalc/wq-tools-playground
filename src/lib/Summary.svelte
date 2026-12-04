@@ -1,6 +1,15 @@
 <script lang="ts">
 	import TestGraph from './uian/TestGraph.svelte';
 
+	import TanVsPh from '#lib/uian/TanVsPh.svelte';
+
+	import {
+		percentNh3ForTemp,
+		critPhFreeForTanMillero,
+		phFreeToPhNbs,
+		phNbsToPhFree
+	} from '#lib/wq-brains/CarbCalcFunctions.js';
+
 	let {
 		temp = 28,
 		sal = 34.5,
@@ -18,6 +27,33 @@
 		uian?: number;
 		uianThreshhold?: number;
 	} = $props();
+
+	const range = (start: number, stop: number, step: number): number[] =>
+		Array.from(
+			{ length: Math.floor((stop - start) / step) + 1 },
+			(_, i): number => start + i * step
+		);
+
+	const phRange = range(6.0, 10, 0.1);
+
+	let critTan = $derived.by(() =>
+		phRange.map((ph) => {
+			const phFreeResult: unknown = phNbsToPhFree(ph, sal, temp + 273.15, 0);
+			const phFree = typeof phFreeResult === 'number' ? phFreeResult : Number.NaN;
+
+			let posto = percentNh3ForTemp(temp + 273.15, sal, phFree);
+
+			return {
+				ph,
+				tan: uianThreshhold / (posto / 100) / 1000,
+				posto
+			};
+		})
+	);
+
+	// $effect(() => {
+	// 	console.log('critTan', critTan);
+	// });
 </script>
 
 <div class="my-6 block w-[500] w-full max-w-[40rem] rounded border border-yellow-400 p-2 pb-0">
@@ -46,7 +82,7 @@
 		</div>
 		<div class="grid-item">
 			<section class="m-2 flex flex-col items-center">
-				<TestGraph {critPh} />
+				<TanVsPh {critPh} {critTan} />
 			</section>
 		</div>
 	</div>
