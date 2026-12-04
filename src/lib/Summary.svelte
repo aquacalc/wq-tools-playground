@@ -1,5 +1,5 @@
 <script lang="ts">
-	import TestGraph from './uian/TestGraph.svelte';
+	// import TestGraph from './uian/TestGraph.svelte';
 
 	import TanVsPh from '#lib/uian/TanVsPh.svelte';
 
@@ -16,14 +16,16 @@
 		ph = 7.5,
 		tan = 0.15,
 		critPh = 7,
+		critTan = 1,
 		uian,
-		uianThreshhold
+		uianThreshhold,
 	}: {
 		temp?: number;
 		sal?: number;
 		ph?: number;
 		tan?: number;
 		critPh?: number;
+		critTan?: number;
 		uian?: number;
 		uianThreshhold?: number;
 	} = $props();
@@ -36,7 +38,7 @@
 
 	const phRange = range(6.0, 10, 0.1);
 
-	let critTan = $derived.by(() =>
+	let critTanArray = $derived.by(() =>
 		phRange.map((ph) => {
 			const phFreeResult: unknown = phNbsToPhFree(ph, sal, temp + 273.15, 0);
 			const phFree = typeof phFreeResult === 'number' ? phFreeResult : Number.NaN;
@@ -59,30 +61,37 @@
 <div class="my-6 block w-[500] w-full max-w-[40rem] rounded border border-yellow-400 p-2 pb-0">
 	<div class="grid-container">
 		<div class="grid-item">
-			<section class="left-4 flex flex-col gap-4 pl-2 text-left leading-8.5">
+			<section class="left-4 flex flex-col gap-2 pl-2 text-left leading-8.5">
 				<p>
 					At pH {ph.toFixed(2)} (NBS), TA-N {tan.toFixed(2)} mg/L, {temp.toFixed(1)}º C, and {sal.toFixed(
 						1
 					)}‰ ...
 				</p>
 				{#if uian != null && uianThreshhold != null && uian <= uianThreshhold}
-					<p class="text-green-500">
-						... estimated UIA-N is {uian?.toFixed(2)} µg/L
+					<p class="text-green-500 p-ellipsis">
+						... estimated UIA-N <span class="text-2xl">≈</span> {uian?.toFixed(2)} µg/L
 					</p>
 				{:else}
-					<p class="text-red-500">
-						... estimated UIA-N is {uian?.toFixed(2)} µg/L
+					<p class="text-red-500 p-ellipsis">
+						... estimated UIA-N <span class="text-2xl">≈</span>
+						{uian?.toFixed(2)} µg/L
 					</p>
 				{/if}
 
-				<p class="text-[#ffed29]">
-					... maximum SAFE pH is {critPh.toFixed(2)} (NBS)
+				<p class="text-[#ffed29] p-ellipsis">
+					... max SAFE pH <span class="text-2xl">≈</span>
+					{critPh.toFixed(2)} (NBS)
+				</p>
+
+				<p class="text-[#ffed29] p-ellipsis">
+					... max SAFE TA-N <span class="text-2xl">≈</span>
+					{critTan.toFixed(2)} mg/L
 				</p>
 			</section>
 		</div>
 		<div class="grid-item">
 			<section class="m-2 flex flex-col items-center">
-				<TanVsPh {critPh} {critTan} />
+				<TanVsPh {critPh} {critTan} {critTanArray} />
 			</section>
 		</div>
 	</div>
@@ -106,7 +115,13 @@
 	@media (orientation: portrait) {
 		.grid-container {
 			grid-template-columns: 1fr;
-			grid-template-rows: repeat(2, 1fr);
+			/* grid-template-rows: repeat(2, 1fr); */
+		}
+		.grid-item {
+			margin-top: 0.8rem;
+		}
+		.p-ellipsis {
+			margin-left: 20%;
 		}
 	}
 

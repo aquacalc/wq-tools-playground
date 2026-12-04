@@ -19,7 +19,9 @@
 	import SliderText from '#lib/SliderText.svelte';
 	import Summary from '#lib/Summary.svelte';
 
-	let posto = $derived.by(() => {
+	let uianThreshhold = $state(12.5);
+
+	let currentUian = $derived.by(() => {
 		// ∆ pH NBS to Free scale
 		let phFree = phNbsToPhFree(
 			phStore.value,
@@ -28,6 +30,7 @@
 			0
 		) as number;
 
+		// UIA-N (µg/L) at the current pH, TA-N, temperature, and salinity
 		let uian =
 			(1000 *
 				tanStore.value *
@@ -67,7 +70,24 @@
 		};
 	});
 
-	let uianThreshhold = $state(12.5);
+	let critTan = $derived.by((): number => {
+		// ∆ current pH NBS to Free scale
+		let phFree = phNbsToPhFree(
+			phStore.value,
+			salStore.value,
+			tempStore.value + 273.15,
+			0
+		) as number;
+
+		let percentNh3 = percentNh3ForTemp(tempStore.value + 273.15, salStore.value, phFree);
+
+		// Solve UIA-N = 1000 × TAN × percent NH3 / 100 for TAN (mg/L).
+		return uianThreshhold / (percentNh3 / 100) / 1000;
+	});
+
+	// $effect(() => {
+	// 	console.log(critTan);
+	// });
 
 	// let max = 50;
 	// Calculate percentage for the track fill
@@ -84,8 +104,8 @@
 </script>
 
 <div class="text-white-700 mt-6 mb-8 flex justify-center gap-3 text-2xl">
-	{#if posto.uian >= uianThreshhold}
-		<h1 class="text-red-500">Un-ionized Ammonia: {posto.uian.toFixed(2)} µg/L</h1>
+	{#if currentUian.uian >= uianThreshhold}
+		<h1 class="text-red-500">Un-ionized Ammonia: {currentUian.uian.toFixed(2)} µg/L</h1>
 		<img
 			src="thumbs-down.png"
 			alt="Thumbs down"
@@ -94,7 +114,7 @@
 			in:fade={{ duration: 350 }}
 		/>
 	{:else}
-		<h1 class="text-green-500">Un-ionized Ammonia: {posto.uian.toFixed(2)} µg/L</h1>
+		<h1 class="text-green-500">Un-ionized Ammonia: {currentUian.uian.toFixed(2)} µg/L</h1>
 		<div class="rounded-full bg-white p-0">
 			<img src="thumbs-up.png" alt="Thumbs up" height="42" width="42" in:fade={{ duration: 350 }} />
 		</div>
@@ -102,7 +122,7 @@
 </div>
 
 <section class="flex flex-col items-center">
-	<Rect x_pos={uianThreshhold} critUianPos={posto.uian} />
+	<Rect x_pos={uianThreshhold} critUianPos={currentUian.uian} />
 
 	<label class="range-input-label mt-4 w-[520px]" for="uian" style="text-align: left">
 		<!-- <input
@@ -149,9 +169,9 @@
 			label="TA-N (mg/L)"
 			id="tan"
 			store={tanStore}
-			max_scale={3}
+			max_scale={5}
 			step={0.01}
-			options={['0.5', '1', '1.5', '2.5']}
+			options={['0.5', '1', '1.5', '2.0', '3.0', '4.0', '5.0']}
 		/>
 		<SliderText
 			label="pH (NBS scale)"
@@ -186,7 +206,8 @@
 		ph={phStore.value}
 		tan={tanStore.value}
 		critPh={critPh.critPhNbs}
-		uian={posto?.uian}
+		{critTan}
+		uian={currentUian?.uian}
 		{uianThreshhold}
 	/>
 </section>

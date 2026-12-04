@@ -13,17 +13,19 @@
 
 	import {
 		percentNh3ForTemp,
-		critPhFreeForTanMillero,
-		phFreeToPhNbs,
-		phNbsToPhFree
+		// critPhFreeForTanMillero,
+		// phFreeToPhNbs,
+		// phNbsToPhFree
 	} from '#lib/wq-brains/CarbCalcFunctions.js';
 
 	let {
 		critPh = 7,
-		critTan = []
+        critTan = 1,
+		critTanArray = []
 	}: {
 		critPh: number;
-		critTan: Array<{ ph: number; tan: number; posto: number }>;
+		critTan: number;
+		critTanArray: Array<{ ph: number; tan: number; posto: number }>;
 	} = $props();
 
 	const range = (start: number, stop: number, step: number): number[] =>
@@ -38,12 +40,14 @@
 	// Reactive tweened dataset for smooth curve transitions when store values change
 	const tweenedData = Tween.of(
 		() =>
-			critTan.map((d) => ({
+			critTanArray.map((d) => ({
 				x: d.ph,
 				y: d.tan
 			})),
 		{ duration: 400, easing: cubicOut }
 	);
+
+		// console.log('critTan', critTan);
 
 	// tweenedData.current.forEach((point) => {
 	// 	console.log('point', point.x, point.y);
@@ -54,6 +58,7 @@
 
 	// Tweened critical pH and its corresponding percentage value
 	const critPhTween = Tween.of(() => critPh, { duration: 400, easing: cubicOut });
+
 	const postoAtCritPhTween = Tween.of(
 		() => percentNh3ForTemp(tempStore.value + 273.15, salStore.value, critPh),
 		{ duration: 400, easing: cubicOut }
@@ -112,10 +117,10 @@
 	);
 
 	// ** SET DRAG LIMITS TO CHART VALUES ** //
-	let minChartX = minX;
+	let minChartX = 6.0;
 	let maxChartX = $derived(Math.max(...phRange));
 	let minChartY = 0.0;
-	let maxChartY = 4.0;
+	let maxChartY = 6.0;
 	// let maxChartY = $derived(Math.ceil(maxY / 2) * 2);
 	// let maxChartY = $derived(Math.max(...tweenedData.current.map(({ y }) => y)));
 
@@ -180,11 +185,11 @@
 				</clipPath>
 				<!-- Clip path for the right side (red fill) -->
 				<clipPath id="right-clip">
-					<rect x={critPhX} y="0" width={boundedWidth - critPhX } height={boundedHeight} />
+					<rect x={critPhX} y="0" width={boundedWidth - critPhX} height={boundedHeight} />
 				</clipPath>
 				<!-- Clip path for UPPER(red fill) -->
 				<clipPath id="upper-clip">
-					<rect x="0" y="0" width={boundedWidth } height={boundedHeight} />
+					<rect x="0" y="0" width={boundedWidth} height={boundedHeight} />
 				</clipPath>
 			</defs>
 
@@ -197,31 +202,39 @@
 					<path d={areaPath} fill="rgba(0, 128, 0, 0.3)" clip-path="url(#right-clip)" />
 					<!-- <path d={areaPath} fill="rgba(255, 0, 0, 0.5)" clip-path="url(#right-clip)" /> -->
 
-                    <!-- UPPER AREA ?? -->
+					<!-- UPPER AREA ?? -->
 					<path d={areaPathUpper} fill="rgba(255, 0, 0, 0.3)" clip-path="url(#upper-clip)" />
 
 					{#if critPhTween.current >= minChartX && critPhTween.current <= maxChartX}
 						<line
 							x1={xScale(phStore.value)}
-							x2={xScale(phStore.value)}
-							y1={yScale(-0.1)}
-							y2={yScale(tanStore.value)}
-							stroke="white"
-							stroke-width={1}
-                            stroke-dasharray='5 5'
-						/>
-
-						<line
-							x1={xScale(6.0)}
-							x2={xScale(phStore.value)}
+							x2={xScale(critPhTween.current)}
 							y1={yScale(tanStore.value)}
 							y2={yScale(tanStore.value)}
 							stroke="white"
 							stroke-width={1}
-                            stroke-dasharray='5 5'
+							stroke-dasharray="5 5"
 						/>
 
-						<text
+						<line
+							x1={xScale(phStore.value)}
+							x2={xScale(phStore.value)}
+							y1={yScale(tanStore.value)}
+							y2={yScale(critTan)}
+							stroke="white"
+							stroke-width={1}
+							stroke-dasharray="5 5"
+						/>
+
+						<circle
+							cx={xScale(phStore.value)}
+							cy={yScale(tanStore.value)}
+							r={4}
+							fill="white"
+							// fill={lineXcrit < lineX ? '#00c951' : 'red'}
+						/>
+
+						<!-- <text
 							x={xScale(critPhTween.current - 0.1)}
 							y={yScale(postoAtCritPhTween.current) - 4}
 							text-anchor="middle"
@@ -230,7 +243,7 @@
 							font-size="14"
 						>
 							{tweenedData.current.x}
-						</text>
+						</text> -->
 					{:else}
 						<text
 							x={xScale(maxChartX - 0.1)}
@@ -284,6 +297,22 @@
 					scale={yScale}
 					position="left"
 					title={{ text: 'TA-N (mg/L)', x: -75, y: height / 20 - 50, rotate: -90 }}
+				/>
+				<Axis
+					width={dimensions.width}
+					height={boundedHeight}
+					margin={dimensions.margin}
+					scale={xScale}
+					position="top"
+					title={{ text: '', x: -75, y: height / 20 - 50, rotate: -90 }}
+				/>
+				<Axis
+					width={dimensions.width}
+					height={boundedHeight}
+					margin={dimensions.margin}
+					scale={yScale}
+					position="none"
+					title={{ text: '', x: -75, y: height / 20 - 50, rotate: -90 }}
 				/>
 			</g>
 		</svg>
