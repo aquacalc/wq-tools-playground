@@ -18,7 +18,7 @@
 		critPh = 7,
 		critTan = 1,
 		uian,
-		uianThreshhold,
+		uianThreshhold
 	}: {
 		temp?: number;
 		sal?: number;
@@ -59,38 +59,45 @@
 </script>
 
 <div class="my-6 block w-[500] w-full max-w-[40rem] rounded border border-yellow-400 p-2 pb-0">
+	<!-- Grid for additional content -->
 	<div class="grid-container">
-		<div class="grid-item">
-			<section class="left-4 flex flex-col gap-2 pl-2 text-left leading-8.5">
-				<p>
-					At pH {ph.toFixed(2)} (NBS), TA-N {tan.toFixed(2)} mg/L, {temp.toFixed(1)}º C, and {sal.toFixed(
-						1
-					)}‰ ...
-				</p>
+		<div class="row-1 text-center">
+			<p>
+				At pH {ph.toFixed(2)} (NBS), TA-N {tan.toFixed(2)} mg/L, {temp.toFixed(1)}º C, and {sal.toFixed(
+					1
+				)}‰ ...
+			</p>
+		</div>
+		<div class="row-2-col-1">
+			<section
+				class="flex h-full flex-col items-center justify-center gap-2.5 pl-2 text-left leading-12.5"
+			>
+				<!-- <section class="flex flex-col items-center gap-2 pl-2 text-left leading-10.5"> -->
 				{#if uian != null && uianThreshhold != null && uian <= uianThreshhold}
-					<p class="text-green-500 p-ellipsis">
-						... estimated UIA-N <span class="text-2xl">≈</span> {uian?.toFixed(2)} µg/L
+					<p class="p-ellipsis text-green-500">
+						... estimated UIA-N <span class="text-2xl">≈</span>
+						{uian?.toFixed(2)} µg/L
 					</p>
 				{:else}
-					<p class="text-red-500 p-ellipsis">
+					<p class="p-ellipsis text-red-500">
 						... estimated UIA-N <span class="text-2xl">≈</span>
 						{uian?.toFixed(2)} µg/L
 					</p>
 				{/if}
 
-				<p class="text-[#ffed29] p-ellipsis">
+				<p class="p-ellipsis text-[#ffed29]">
 					... max SAFE pH <span class="text-2xl">≈</span>
 					{critPh.toFixed(2)} (NBS)
 				</p>
 
-				<p class="text-[#ffed29] p-ellipsis">
+				<p class="p-ellipsis text-[#ffed29]">
 					... max SAFE TA-N <span class="text-2xl">≈</span>
 					{critTan.toFixed(2)} mg/L
 				</p>
 			</section>
 		</div>
-		<div class="grid-item">
-			<section class="m-2 flex flex-col items-center">
+		<div class="row-2-col-2">
+			<section class="m-1 flex flex-col items-center">
 				<TanVsPh {critPh} {critTan} {critTanArray} />
 			</section>
 		</div>
@@ -134,5 +141,18 @@
 		justify-content: center;
 		font-family: sans-serif;
 		font-size: 1.1rem;
+	}
+
+	/* New grid */
+	.grid-container {
+		display: grid;
+		grid-template-rows: auto auto;
+		grid-template-columns: 1fr 1fr;
+		gap: 10px; /* Optional spacing */
+	}
+
+	.row-1 {
+		grid-column: 1 / span 2; /* Makes the first item span both columns */
+		font-size: 1.25rem;
 	}
 </style>
