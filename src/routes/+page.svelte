@@ -169,7 +169,7 @@
 			label="TA-N (mg/L)"
 			id="tan"
 			store={tanStore}
-			max_scale={5}
+			max_scale={3}
 			step={0.01}
 			options={['0.5', '1', '1.5', '2.0', '3.0', '4.0', '5.0']}
 		/>
