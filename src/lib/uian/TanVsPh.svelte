@@ -12,7 +12,7 @@
 	import { salStore } from '#lib/stores/SalStore.svelte.js';
 
 	import {
-		percentNh3ForTemp,
+		percentNh3ForTemp
 		// critPhFreeForTanMillero,
 		// phFreeToPhNbs,
 		// phNbsToPhFree
@@ -20,7 +20,7 @@
 
 	let {
 		critPh = 7,
-        critTan = 1,
+		critTan = 1,
 		critTanArray = []
 	}: {
 		critPh: number;
@@ -47,7 +47,7 @@
 		{ duration: 400, easing: cubicOut }
 	);
 
-		// console.log('critTan', critTan);
+	// console.log('critTan', critTan);
 
 	// tweenedData.current.forEach((point) => {
 	// 	console.log('point', point.x, point.y);
@@ -120,7 +120,7 @@
 	let minChartX = 6.0;
 	let maxChartX = $derived(Math.max(...phRange));
 	let minChartY = 0.0;
-	let maxChartY = 6.0;
+	let maxChartY = 3.0;
 	// let maxChartY = $derived(Math.ceil(maxY / 2) * 2);
 	// let maxChartY = $derived(Math.max(...tweenedData.current.map(({ y }) => y)));
 
@@ -191,6 +191,16 @@
 				<clipPath id="upper-clip">
 					<rect x="0" y="0" width={boundedWidth} height={boundedHeight} />
 				</clipPath>
+
+				<!-- <clipPath id="plot-bounds">
+					<rect x="0" y="0" width={boundedWidth} height={boundedHeight} />
+				</clipPath>
+				<clipPath id="upper-clip" clip-path="url(#plot-bounds)">
+					{#if areaPathUpper}<path d={areaPathUpper} />{/if}
+					{#each upperExtensions as extension, i (i)}
+						<rect x={extension.x} y="0" width={extension.width} height={extension.height} />
+					{/each}
+				</clipPath> -->
 			</defs>
 
 			<g transform={`translate(${50}, ${dimensions.margin.top})`}>
@@ -229,8 +239,9 @@
 						<circle
 							cx={xScale(phStore.value)}
 							cy={yScale(tanStore.value)}
-							r={4}
-							fill="white"
+							r={3}
+							fill="transparent"
+							stroke="white"
 							// fill={lineXcrit < lineX ? '#00c951' : 'red'}
 						/>
 
